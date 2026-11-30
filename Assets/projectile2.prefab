@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -3164007576476749438}
   m_Layer: 0
   m_Name: projectile2
-  m_TagString: Untagged
+  m_TagString: Projectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -103,7 +103,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1999496208842711479}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -136,6 +136,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   direction: {x: 0, y: 0}
   speed: 6
+  damage: 15
+  reflected: 0
 --- !u!58 &-3164007576476749438
 CircleCollider2D:
   m_ObjectHideFlags: 0
