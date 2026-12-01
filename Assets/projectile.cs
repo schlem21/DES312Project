@@ -20,16 +20,16 @@ public class projectile : MonoBehaviour
 
     public void Reflect()
     {
-        Debug.Log("Reflect() called. reflected = " + reflected + ", direction = " + direction);
+
         if (reflected) return;
         reflected = true;
         direction = -direction;
-        Debug.Log("After flip: direction = " + direction);
+
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Projectile touched: " + other.name + " (reflected = " + reflected + ")");
+
         if (!reflected) return;
 
         enemyHealth enemy = other.GetComponentInParent<enemyHealth>();

@@ -9,7 +9,7 @@ public class ReflectAction : MonoBehaviour
     private float parryTimer = 0f;
 
 
-    void Start() { Debug.Log("ReflectAction running on " + name); }
+
 
     private void Update()
     {
@@ -32,17 +32,17 @@ public class ReflectAction : MonoBehaviour
     {
         if (!parryActive) return;
 
-        Debug.Log("Parry active, in zone: " + other.name + " tag = " + other.tag);
+
 
         if (!other.CompareTag("Projectile")) return;
 
         projectile p = other.GetComponentInParent<projectile>();
-        Debug.Log("Found projectile script: " + (p != null) + (p != null ? ", reflected = " + p.reflected : ""));
+
 
         if (p != null && !p.reflected)
         {
             p.Reflect();
-            Debug.Log("Reflected: " + other.name);
+
         }
     }
 }

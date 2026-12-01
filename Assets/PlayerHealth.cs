@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
     public int projectileDamage = 5;
     public int enemyDamage = 20;
 
-    public GameObject gameOverPanel; // assign a UI panel in the Inspector
+    public GameObject gameOverPanel; // need to assign a UI panel in inspector
 
     void Start()
     {
@@ -44,7 +44,7 @@ public class PlayerHealth : MonoBehaviour
         gameObject.SetActive(false); 
     }
 
-    // still need to hook this up to a restart button, OnClick
+    // still need to hook this up to a restart button, "OnClick"
     public void RestartGame()
     {
         Time.timeScale = 1f;
