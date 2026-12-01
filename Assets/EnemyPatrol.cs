@@ -4,8 +4,8 @@ using UnityEngine.AI;
 
 public class EnemyPatrol : MonoBehaviour
 {
-    [SerializeField] private Transform pointA;
-    [SerializeField] private Transform pointB;
+    [SerializeField] public Transform pointA;
+    [SerializeField] public Transform pointB;
     [SerializeField] private float speed = 2f;
 
     private Transform target;

@@ -29,5 +29,6 @@ public class SlimeSpawner : MonoBehaviour
         {
             shooter.player = player;
         }
+
     }
 }

@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &22289435 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3658024078074217373, guid: d86ca73b933140d42bb04419f34c7f55, type: 3}
-  m_PrefabInstance: {fileID: 8339990211222126371}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &278717208
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -414,7 +409,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.0469, y: 0.1142, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1278741005}
@@ -658,10 +653,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54d071b499dd3e54bafb27d9f8b27c3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fireballALTPrefab: {fileID: 22289435}
+  fireballALTPrefab: {fileID: 3658024078074217373, guid: d86ca73b933140d42bb04419f34c7f55, type: 3}
   player: {fileID: 550473150}
   spawnInterval: 10
   spawnPoint: {x: -7, y: 3.5}
+  patrolA: {fileID: 793443007}
+  patrolB: {fileID: 1530292714}
 --- !u!4 &651173425
 Transform:
   m_ObjectHideFlags: 0
@@ -768,7 +765,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5659b4e3353613b4ab6abb6ce72a18db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  slimePrefab: {fileID: 2037054180}
+  slimePrefab: {fileID: 3913468943695248963, guid: a578b920d04b4ca46a4fd3d0e9866664, type: 3}
   player: {fileID: 550473150}
   spawnInterval: 5
   spawnPointA: {x: -8, y: -4}
@@ -798,6 +795,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1250404476}
   - component: {fileID: 1250404475}
+  - component: {fileID: 1250404477}
   m_Layer: 0
   m_Name: wall (1)
   m_TagString: Untagged
@@ -880,6 +878,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1250404477
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250404474}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &1271706569
 GameObject:
   m_ObjectHideFlags: 0
@@ -890,6 +934,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1271706571}
   - component: {fileID: 1271706570}
+  - component: {fileID: 1271706572}
   m_Layer: 0
   m_Name: wall
   m_TagString: Untagged
@@ -972,6 +1017,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1271706572
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271706569}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &1278741004
 GameObject:
   m_ObjectHideFlags: 0
@@ -984,6 +1075,7 @@ GameObject:
   - component: {fileID: 1278741006}
   - component: {fileID: 1278741008}
   - component: {fileID: 1278741010}
+  - component: {fileID: 1278741011}
   m_Layer: 0
   m_Name: ParryDetector
   m_TagString: Untagged
@@ -1116,6 +1208,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   parryKey: 32
   parryDuration: 0.5
+--- !u!50 &1278741011
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1278741004}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &1313759166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1147,11 +1266,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1456686570 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7936323063458457672, guid: 715373aa337992144a548c899b611432, type: 3}
-  m_PrefabInstance: {fileID: 3778520804902132959}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1530292713
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,6 +1307,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1617530402}
   - component: {fileID: 1617530401}
+  - component: {fileID: 1617530403}
   m_Layer: 0
   m_Name: wall (3)
   m_TagString: Untagged
@@ -1275,6 +1390,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1617530403
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1617530400}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &1828245190
 GameObject:
   m_ObjectHideFlags: 0
@@ -1304,10 +1465,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 682289caafc77e84d98976e3d5e66c72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fireballPrefab: {fileID: 1456686570}
+  fireballPrefab: {fileID: 7936323063458457672, guid: 715373aa337992144a548c899b611432, type: 3}
   player: {fileID: 550473150}
   spawnInterval: 10
   spawnPoint: {x: 7, y: -3.5}
+  patrolA: {fileID: 694675474}
+  patrolB: {fileID: 1313759167}
 --- !u!4 &1828245192
 Transform:
   m_ObjectHideFlags: 0
@@ -1333,6 +1496,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1859830941}
   - component: {fileID: 1859830940}
+  - component: {fileID: 1859830942}
   m_Layer: 0
   m_Name: wall (2)
   m_TagString: Untagged
@@ -1415,11 +1579,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2037054180 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3913468943695248963, guid: a578b920d04b4ca46a4fd3d0e9866664, type: 3}
-  m_PrefabInstance: {fileID: 7867542888051908652}
+--- !u!61 &1859830942
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859830939}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1001 &3778520804902132959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1479,6 +1684,10 @@ PrefabInstance:
     - target: {fileID: 2949618415963139124, guid: 715373aa337992144a548c899b611432, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3093164832743178402, guid: 715373aa337992144a548c899b611432, type: 3}
+      propertyPath: health
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7936323063458457672, guid: 715373aa337992144a548c899b611432, type: 3}
       propertyPath: m_Name

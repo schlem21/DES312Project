@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public class FireballSpawner : MonoBehaviour
 {
@@ -6,6 +7,8 @@ public class FireballSpawner : MonoBehaviour
     public Transform player;
     public float spawnInterval = 10f;
     public Vector2 spawnPoint = new Vector2(7f, -3.5f);
+    public Transform patrolA;
+    public Transform patrolB;
 
     float timer;
 
@@ -26,6 +29,13 @@ public class FireballSpawner : MonoBehaviour
         if (fireball.TryGetComponent(out projectilespawning shooter))
         {
             shooter.player = player;
+        }
+
+
+        if (fireball.TryGetComponent(out EnemyPatrol patrol))
+        {
+            patrol.pointA = patrolA;
+            patrol.pointB = patrolB;
         }
     }
 }
