@@ -8,6 +8,9 @@ public class ReflectAction : MonoBehaviour
     private bool parryActive = false;
     private float parryTimer = 0f;
 
+
+    void Start() { Debug.Log("ReflectAction running on " + name); }
+
     private void Update()
     {
         if (Input.GetKeyDown(parryKey))
@@ -25,24 +28,21 @@ public class ReflectAction : MonoBehaviour
             }
         }
     }
-
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (!parryActive || !other.CompareTag("Projectile")) return;
+        if (!parryActive) return;
 
-        projectile p = other.GetComponent<projectile>();
+        Debug.Log("Parry active, in zone: " + other.name + " tag = " + other.tag);
+
+        if (!other.CompareTag("Projectile")) return;
+
+        projectile p = other.GetComponentInParent<projectile>();
+        Debug.Log("Found projectile script: " + (p != null) + (p != null ? ", reflected = " + p.reflected : ""));
+
         if (p != null && !p.reflected)
         {
-            p.direction = -p.direction;
-            p.reflected = true;
-            Debug.Log("Reflected: " + other.name);
-        }
-    }
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Projectile") && other.TryGetComponent(out projectile p))
-        {
             p.Reflect();
+            Debug.Log("Reflected: " + other.name);
         }
     }
 }

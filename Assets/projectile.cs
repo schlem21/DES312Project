@@ -7,6 +7,7 @@ public class projectile : MonoBehaviour
     public int damage = 10;
     public bool reflected = false;
 
+
     void Start()
     {
         Destroy(gameObject, 3f);
@@ -19,18 +20,24 @@ public class projectile : MonoBehaviour
 
     public void Reflect()
     {
+        Debug.Log("Reflect() called. reflected = " + reflected + ", direction = " + direction);
+        if (reflected) return;
         reflected = true;
         direction = -direction;
+        Debug.Log("After flip: direction = " + direction);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log("Projectile touched: " + other.name + " (reflected = " + reflected + ")");
         if (!reflected) return;
 
-        if (other.TryGetComponent(out enemyHealth enemy))
+        enemyHealth enemy = other.GetComponentInParent<enemyHealth>();
+        if (enemy != null)
         {
             enemy.TakeDamage(damage);
             Destroy(gameObject);
         }
     }
+ 
 }

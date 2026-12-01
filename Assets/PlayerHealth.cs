@@ -44,7 +44,7 @@ public class PlayerHealth : MonoBehaviour
         gameObject.SetActive(false); 
     }
 
-    // Hook this up to a "Restart" button's OnClick
+    // still need to hook this up to a restart button, OnClick
     public void RestartGame()
     {
         Time.timeScale = 1f;
