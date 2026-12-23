@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7105212662707790717}
   - component: {fileID: 4712501511437828998}
   - component: {fileID: 5939668653319806920}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: projectile
   m_TagString: Projectile
   m_Icon: {fileID: 0}
@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 11.68, y: -1.39, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -84,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.495283, b: 0.5937787, a: 1}
+  m_Sprite: {fileID: -3290173652108693079, guid: dbdb1d85e75c1a14b96e76258ade1a5a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -138,6 +138,9 @@ MonoBehaviour:
   speed: 8
   damage: 10
   reflected: 0
+  spawnSound: {fileID: 8300000, guid: e99ea6419e6796844aa6e18bcb148632, type: 3}
+  deflectPoints: 5
+  volume: 0.086
 --- !u!58 &5939668653319806920
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -172,5 +175,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Offset: {x: 0, y: 0.15}
+  m_Radius: 0.125
